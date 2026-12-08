@@ -40,7 +40,7 @@ A global rotation of up to ±0.35 rad comes from the seed. All angles below are 
 
 ## Word identity
 
-The number of tendrils on a node is `2 + fnv1a(lemma) mod 4`. The same word always carries the same signature across glyphs.
+Superseded by the concept tree, see Version 2 below.
 
 ## Proposition level marks
 
@@ -59,3 +59,28 @@ The modes change the drawing, not the grammar. NEXUS adds the role graph with a 
 ## Extending
 
 New roles or relation types go in `semantic.ts`, get a position and weight in `grammar.ts`, and a mark in `render.ts`. Bump `SCHEMA_VERSION` when a change would alter the meaning of an existing code.
+
+## Version 2, concept tree and twelve sectors
+
+The grammar now places every role in one of twelve fixed sectors and draws every word from a concept tree. The full design, with references, is in [SISTEMA.md](SISTEMA.md).
+
+| Sector | Function |
+|---|---|
+| 1 | Action |
+| 2 | Agent |
+| 3 | Patient |
+| 4 | Time |
+| 5 | Place |
+| 6 | Path (direction, source) |
+| 7 | Company |
+| 8 | Instrument |
+| 9 | Purpose |
+| 10 | Possession |
+| 11 | Topic |
+| 12 | Link and mood (the question gap) |
+
+Sector 1 is at the crown and the numbers run clockwise. Every strand, root, coordinated or nested, uses the same map.
+
+A word resolves to a concept path `genus.difference.species` through `src/core/ontology.ts`. The genus picks the stroke family, which is the tendril count (2 to 5), the side of the curl and one of five tip forms. The difference picks the number of spurs (0 to 3) and their side. The species picks the length and the shape of the nucleus. A word that is not in the tree is drawn as a spelled word, a small plain nucleus with a hollow ring and one short tendril.
+
+This replaces the earlier rule that took the tendril count from a hash of the word.

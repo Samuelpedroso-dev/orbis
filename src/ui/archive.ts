@@ -34,7 +34,7 @@ export function initArchive(load: (g: Glyph) => void, history: () => Saved[]) {
     items.forEach(({ g, tag }, i) => {
       const card = document.createElement("button");
       card.type = "button"; card.className = "card"; card.setAttribute("aria-label", `Open the ${g.mode} glyph for ${g.input} in the engine`);
-      card.innerHTML = `<div class="card-art">${render(layout(g.semantic, g.mode, g.seed), { texture: false, id: "c" + i })}</div>
+      card.innerHTML = `<div class="card-art">${render(layout(g.semantic, g.mode, g.seed, g.lang), { texture: false, id: "c" + i })}</div>
         <span class="card-tag${tag === "Saved" ? " saved" : ""}">${tag}</span><span class="card-open">Open →</span>
         <div class="card-meta"><q></q><span><b>${g.mode}</b><i>${seedHex(g.seed)}</i></span></div>`;
       card.querySelector("q")!.textContent = g.input;

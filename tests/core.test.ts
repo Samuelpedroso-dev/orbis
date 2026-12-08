@@ -101,3 +101,74 @@ describe("encode and decode", () => {
     expect(() => decodeAny("<svg></svg>")).toThrow();
   });
 });
+
+import { GENERA, conceptCount, resolve, strokeCode } from "../src/core/ontology";
+import { SECTORS, SECTOR_STEP } from "../src/core/grammar";
+import { read, translate, conceptCoverage } from "../src/core";
+
+describe("concept tree", () => {
+  it("keeps to the size limits", () => {
+    expect(GENERA.length).toBeLessThanOrEqual(40);
+    for (const g of GENERA) {
+      expect(g.differences.length).toBeLessThanOrEqual(8);
+      for (const d of g.differences) {
+        expect(d.species.length).toBeLessThanOrEqual(16);
+        for (const sp of d.species) { expect(sp.en.length).toBeGreaterThan(0); expect(sp.pt.length).toBeGreaterThan(0); }
+      }
+    }
+    expect(conceptCount()).toBeGreaterThan(500);
+  });
+  it("gives every genus its own stroke family and tip", () => {
+    const seen = new Set(GENERA.map((g) => { const c = strokeCode(g.id, 0, 0); return `${c.family}.${c.tip}`; }));
+    expect(seen.size).toBe(GENERA.length);
+  });
+  it("resolves the same concept from both languages", () => {
+    for (const [en, pt] of [["river", "rio"], ["child", "criança"], ["learn", "aprender"], ["tomorrow", "amanhã"], ["bread", "pão"]]) {
+      expect(resolve(en, "en")?.path).toBeDefined();
+      expect(resolve(en, "en")?.path).toBe(resolve(pt, "pt")?.path);
+    }
+  });
+  it("draws related words as relatives and the same concept the same way", () => {
+    const a = resolve("river", "en")!, b = resolve("sea", "en")!, c = resolve("child", "en")!;
+    expect(strokeCode(a.g, a.d, a.s).family).toBe(strokeCode(b.g, b.d, b.s).family);
+    expect(strokeCode(a.g, a.d, a.s).family).not.toBe(strokeCode(c.g, c.d, c.s).family);
+  });
+});
+
+describe("twelve sectors", () => {
+  it("puts every role at the angle of its own sector", () => {
+    const g = generate("I will go to the city with my friend", "ORBIS").glyph;
+    const L = layout(g.semantic, g.mode, g.seed, g.lang);
+    for (const n of L.nodes.filter((x) => x.role !== "modifier")) {
+      const want = L.rotation + n.sector * SECTOR_STEP;
+      expect(Math.abs(Math.atan2(Math.sin(n.angle - want), Math.cos(n.angle - want)))).toBeLessThan(0.25);
+    }
+    const sectors = Object.fromEntries(L.nodes.map((n) => [n.role + ":" + n.lemma, n.sector]));
+    expect(sectors["predicate:go"]).toBe(0);
+    expect(sectors["agent:i"]).toBe(1);
+    expect(sectors["relation:city"]).toBe(5);
+    expect(sectors["relation:friend"]).toBe(6);
+  });
+  it("has twelve named sectors", () => { expect(SECTORS.length).toBe(12); });
+  it("reads a glyph back in the other language", () => {
+    const g = generate("Eu quero aprender a sua língua", "ORBIS").glyph;
+    const en = read(g, "en").map((r) => r.word);
+    expect(en).toContain("learn");
+    expect(en).toContain("i");
+    const t = translate(g.semantic, "pt", "en");
+    expect(t.propositions[0].predicate.lemma).toBe("learn");
+    expect(translate(generate("Eu quero ajudar", "ORBIS").glyph.semantic, "pt", "en").propositions[0].predicate.lemma).toBeTruthy();
+  });
+  it("marks unknown words as spelled and reports coverage", () => {
+    const g = generate("Zorblax contains the end", "ORBIS").glyph;
+    expect(read(g).some((r) => r.spelled)).toBe(true);
+    expect(conceptCoverage(g)).toBeLessThan(1);
+  });
+  it("draws the same concept with the same stroke code in either language", () => {
+    const a = layout(generate("The river remembers the mountain", "ORBIS").glyph.semantic, "ORBIS", 1, "en");
+    const b = layout(generate("O rio lembra a montanha", "ORBIS").glyph.semantic, "ORBIS", 1, "pt");
+    const code = (L: typeof a, role: string) => L.nodes.find((n) => n.role === role)!.cpath;
+    expect(code(a, "agent")).toBe(code(b, "agent"));
+    expect(code(a, "patient")).toBe(code(b, "patient"));
+  });
+});

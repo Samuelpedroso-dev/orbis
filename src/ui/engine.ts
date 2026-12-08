@@ -1,6 +1,6 @@
 /** The engine workspace: input, modes, options, the stage, analysis, export and history. */
 import gsap from "gsap";
-import { nodeCount, MODES, decodeAny, defaultSeed, encode, generate, layout, metrics, parse, render, seedHex, svgFor, toJSON, type Glyph, type Lang, type Mode } from "../core";
+import { nodeCount, read, conceptCoverage, MODES, decodeAny, defaultSeed, encode, generate, layout, metrics, parse, render, seedHex, svgFor, toJSON, type Glyph, type Lang, type Mode } from "../core";
 import { parseSeed } from "../core/random";
 import { copyText, glyphOf, loadHistory, pushHistory, saveFile, saveHistory, svgToPng, type Saved } from "./io";
 
@@ -89,7 +89,7 @@ export function initEngine(): EngineApi {
   function show(g: Glyph, animate: boolean) {
     cur = g;
     const fid = ($<HTMLInputElement>("optFid")).checked, sem = ($<HTMLInputElement>("optSem")).checked;
-    const svg = render(layout(g.semantic, g.mode, g.seed), { texture: fid, labels: sem, id: "main", meta: encode(g) });
+    const svg = render(layout(g.semantic, g.mode, g.seed, g.lang), { texture: fid, labels: sem, id: "main", meta: encode(g) });
     const host = $("glyph"), old = host.firstElementChild as SVGElement | null;
     const anim = animate && ($<HTMLInputElement>("optAnim")).checked && !reduced();
     const put = () => {
@@ -124,7 +124,7 @@ export function initEngine(): EngineApi {
     $("mConfidence").textContent = m.confidence.toFixed(2);
     $("mEntropy").textContent = m.entropy.toFixed(2) + " bits";
     $("mSeed").textContent = seedHex(g.seed);
-    $("thumb").innerHTML = render(layout(g.semantic, g.mode, g.seed), { texture: false, id: "thumb" });
+    $("thumb").innerHTML = render(layout(g.semantic, g.mode, g.seed, g.lang), { texture: false, id: "thumb" });
     $("code").textContent = code;
     // semantic tree
     const ent = (e: { head: string; modifiers: string[] } | null) => (e ? `<b>${esc(e.head)}</b>${e.modifiers.length ? ` <span class="k">(${e.modifiers.map(esc).join(", ")})</span>` : ""}` : "<span class=k>none</span>");
@@ -138,6 +138,9 @@ export function initEngine(): EngineApi {
       </ul></li>`;
     }).join("");
     $("tree").innerHTML = html;
+    const other = g.lang === "en" ? "pt" : "en", mine = read(g, g.lang), alt = read(g, other);
+    $("sectors").innerHTML = mine.filter((r) => r.role !== "modifier").map((r, i) => `<li><span class="k">${r.sector} · ${esc(r.sectorName)}</span> <b>${esc(r.word)}</b> <span class="k">${esc(alt.filter((x) => x.role !== "modifier")[i]?.word ?? "")}</span>${r.spelled ? ' <span class="neg">spelled</span>' : r.genus ? ` <span class="k">${esc(r.genus)}</span>` : ""}</li>`).join("");
+    $("sectorNote").textContent = `${Math.round(conceptCoverage(g) * 100)}% of the words are in the concept tree. The rest are drawn as spelled words with a hollow ring.`;
     const chips = new Set<string>();
     g.semantic.propositions.forEach((p) => { chips.add(p.predicate.tense === "present" ? "Temporal · present" : `Temporal · ${p.predicate.tense}`); p.relations.forEach((r) => chips.add(r.type)); if (p.predicate.negated) chips.add("Negation"); });
     if (g.semantic.links.includes("nested")) chips.add("Embedding");
@@ -211,7 +214,7 @@ export function initEngine(): EngineApi {
       const g = glyphOf(h), b = document.createElement("button");
       b.type = "button"; b.className = "hist-item" + (cur && encode(cur) === h.code ? " on" : "");
       b.title = `${g.mode} · ${g.input}`; b.setAttribute("aria-label", `Load ${g.mode} glyph for ${g.input}`);
-      b.innerHTML = render(layout(g.semantic, g.mode, g.seed), { texture: false, id: "h" + i });
+      b.innerHTML = render(layout(g.semantic, g.mode, g.seed, g.lang), { texture: false, id: "h" + i });
       b.onclick = () => { load(g); renderHistory(); };
       track.appendChild(b);
     });

@@ -5,7 +5,8 @@
  */
 import { fnv1a, seedHex } from "./random";
 import { SCHEMA_VERSION, canonical, fromCanonical, MODES, type Lang, type Mode, type Semantic } from "./semantic";
-import { layout, type Layout } from "./grammar";
+import { layout, SECTORS, type Layout } from "./grammar";
+import { ONTOLOGY_VERSION } from "./ontology";
 
 export interface Glyph {
   input: string;
@@ -54,9 +55,10 @@ export function decodeAny(text: string): Glyph {
 }
 
 export function toJSON(g: Glyph, extra: { coverage?: number; metrics?: object } = {}) {
-  const L: Layout = layout(g.semantic, g.mode, g.seed);
+  const L: Layout = layout(g.semantic, g.mode, g.seed, g.lang);
   return {
     schema: "orbis.glyph",
+    ontology: ONTOLOGY_VERSION,
     version: SCHEMA_VERSION,
     input: g.input,
     language: g.lang,
@@ -69,7 +71,7 @@ export function toJSON(g: Glyph, extra: { coverage?: number; metrics?: object } 
       rotation: +L.rotation.toFixed(4),
       open: L.open,
       strands: L.strands.map((s) => ({ radius: +s.r.toFixed(2), kind: s.kind, tense: s.tense, negated: s.negated, parent: s.parent })),
-      nodes: L.nodes.map((n) => ({ role: n.role, lemma: n.lemma, strand: n.strand, angle: +n.angle.toFixed(4), tendrils: n.signature, relation: n.role === "relation" ? n.rel : undefined, parent: n.parent })),
+      nodes: L.nodes.map((n) => ({ role: n.role, lemma: n.lemma, strand: n.strand, sector: n.sector + 1, sectorName: SECTORS[n.sector].en, concept: n.cpath, angle: +n.angle.toFixed(4), tendrils: n.signature, parent: n.parent })),
       chords: L.chords,
     },
     ...extra,

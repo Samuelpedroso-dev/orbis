@@ -3,7 +3,7 @@
  * Pure string building, so it runs in the browser, in workers and in tests.
  */
 import { fnv1a, mix, rng, type Rng } from "./random";
-import type { GNode, Layout, Strand } from "./grammar";
+import { SECTOR_STEP, type GNode, type Layout, type Strand } from "./grammar";
 
 export interface RenderOptions {
   /** paint a flat near black plate behind the ink (used by exports) */
@@ -68,7 +68,6 @@ function arcs(L: Layout, s: Strand, nodes: GNode[]): [number, number][] {
   const holes: { at: number; size: number }[] = [];
   if (L.open && s.kind === "root") holes.push({ at: L.open.at, size: L.open.size * 1.4 });
   if (s.negated) { const pred = nodes.find((n) => n.strand === s.id && n.role === "predicate"); if (pred) holes.push({ at: pred.angle + Math.PI * 0.82, size: 0.16 }); }
-  if (s.kind === "and" || s.kind === "but") holes.push({ at: L.rotation + Math.PI * (s.id % 2 ? 0 : 1.5), size: Math.PI * 0.55 });
   if (!holes.length) return [[0, Math.PI * 2]];
   holes.sort((a, b) => ((a.at % 6.2832) + 6.2832) % 6.2832 - (((b.at % 6.2832) + 6.2832) % 6.2832));
   const out: [number, number][] = [];
@@ -82,9 +81,9 @@ function arcs(L: Layout, s: Strand, nodes: GNode[]): [number, number][] {
 }
 
 /** A tapered ink tendril that leaves the ring along an angle. */
-function tendril(base: P, dir: number, len: number, w0: number, r: Rng, curl: number) {
+function tendril(base: P, dir: number, len: number, w0: number, r: Rng, curl: number, sign = 0) {
   const pts: P[] = [], ws: number[] = [], steps = Math.max(6, Math.round(len / 7));
-  const bend = r.range(-1, 1) * curl;
+  const bend = (sign ? sign * r.range(0.55, 1) : r.range(-1, 1)) * curl;
   for (let i = 0; i <= steps; i++) {
     const t = i / steps, a = dir + bend * t * t;
     const prev = pts[i - 1] || base;
@@ -186,34 +185,50 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
       if (st.tendrils > 0.5) ink.push(`<path d="${tendril(p, out + nr.range(-0.4, 0.4) + (nr() < 0.5 ? Math.PI : 0), nr.range(16, 30) * scale, 4 * scale, nr, 0.6).d}"/>`);
       return;
     }
-    const big = (n.role === "predicate" ? 1 : n.role === "relation" ? 0.55 : 0.8) * (L.mode === "ORBIS" ? 1.35 : 1);
-    ink.push(`<path d="${blob(p, (18 + 16 * big) * scale * (L.mode === "ORBIS" ? 1.1 : 0.6), (10 + 9 * big) * scale, n.angle + Math.PI / 2, nr)}"/>`);
-    if (L.mode === "ORBIS") for (let q = 0; q < 3; q++) ink.push(`<path d="${blob(at(n.angle + nr.range(-0.09, 0.09), s.r + nr.range(-18, 18) * scale), nr.range(6, 14) * scale, nr.range(4, 9) * scale, nr.range(0, 3), nr)}"/>`);
-    const count = Math.max(1, Math.round(n.signature * st.tendrils * (n.role === "relation" ? 0.6 : 1)));
+    const code = n.code, big = (n.role === "predicate" ? 1 : n.role === "relation" ? 0.55 : 0.8) * (L.mode === "ORBIS" ? 1.35 : 1);
+    // nucleus shape comes from the species, a spelled word gets a small plain nucleus and a hollow mark
+    const nk = code ? [[1, 1], [1.45, 0.62], [1.1, 1.3], [0.8, 0.8]][code.nucleus] : [0.6, 0.6];
+    ink.push(`<path d="${blob(p, (18 + 16 * big) * scale * (L.mode === "ORBIS" ? 1.1 : 0.6) * nk[0], (10 + 9 * big) * scale * nk[1], n.angle + Math.PI / 2, nr)}"/>`);
+    if (!code) ink.push(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(11 * scale)}" fill="none" stroke="${INK}" stroke-width="1.6"/>`);
+    const count = code ? Math.max(1, Math.round(code.tendrils * (n.role === "relation" ? 0.75 : 1))) : 1;
+    const lenK = code ? 0.6 + 0.2 * Math.round((code.length - 0.7) / 0.1) : 0.6;
     const dirs: number[] = n.role === "agent" ? [out] : n.role === "patient" ? [inward] : n.role === "predicate" ? [out, inward] : [out];
     dirs.forEach((dir, di) => {
       for (let k = 0; k < count; k++) {
-        const spread = (k - (count - 1) / 2) * 0.32 + nr.range(-0.08, 0.08);
-        const len = (n.role === "predicate" && di === 0 && k === Math.floor(count / 2) ? 1.6 : 1) * nr.range(50, 125) * big * scale * (L.mode === "AETHER" ? 1.25 : 1);
-        const t = tendril([p[0] + Math.cos(dir) * 4, p[1] + Math.sin(dir) * 4], dir + spread, len, nr.range(9, 17) * big * scale * (L.mode === "AETHER" ? 0.5 : 1), nr, L.mode === "AETHER" ? 1.4 : 1.1);
+        const spread = (k - (count - 1) / 2) * 0.32;
+        const len = (n.role === "predicate" && di === 0 && k === Math.floor(count / 2) ? 1.3 : 1) * 85 * lenK * big * scale * (L.mode === "AETHER" ? 1.25 : 1);
+        const t = tendril([p[0] + Math.cos(dir) * 4, p[1] + Math.sin(dir) * 4], dir + spread, len, 13 * big * scale * (L.mode === "AETHER" ? 0.5 : 1), nr, L.mode === "AETHER" ? 1.4 : 1.1, code ? code.curl : 1);
         ink.push(`<path d="${t.d}"/>`);
-        if (nr() < 0.75) ink.push(circle(t.tip, nr.range(3, 8) * big * scale));
-        if (nr() < 0.6) ink.push(circle(t.pts[Math.floor(t.pts.length * nr.range(0.3, 0.8))], nr.range(2, 5) * big * scale));
-        if (nr() < 0.5 * st.tendrils) { const b = tendril(t.mid, dir + spread + nr.sign() * nr.range(0.5, 1.1), len * 0.35, 3 * scale, nr, 0.5); ink.push(`<path d="${b.d}"/>`); ink.push(circle(b.tip, 2 * scale)); }
+        if (!code) continue;
+        const tip = t.tip, back = t.pts[t.pts.length - 2] || t.mid, ta = Math.atan2(tip[1] - back[1], tip[0] - back[0]);
+        // tip form, one of five, from the genus
+        if (code.tip === 1) ink.push(circle(tip, 6 * big * scale));
+        if (code.tip === 2) for (const sd of [-1, 1]) { const b2 = tendril(tip, ta + sd * 0.7, 26 * big * scale, 3.4 * scale, nr, 0.3, sd); ink.push(`<path d="${b2.d}"/>`); }
+        if (code.tip === 3) { const b2 = tendril(tip, ta + 1.1, 30 * big * scale, 4 * scale, nr, 2.4, 1); ink.push(`<path d="${b2.d}"/>`); }
+        if (code.tip === 4) { ink.push(circle(tip, 5 * big * scale)); ink.push(circle([tip[0] + Math.cos(ta) * 15 * scale, tip[1] + Math.sin(ta) * 15 * scale], 3.2 * big * scale)); }
+        // spurs, count from the difference, side from the difference
+        for (let q = 0; q < code.spurs; q++) {
+          const at0 = t.pts[Math.max(1, Math.floor(t.pts.length * (0.3 + 0.5 * (q + 1) / (code.spurs + 1))))];
+          const sp = tendril(at0, ta + code.spurSide * 1.05, 20 * big * scale, 3 * scale, nr, 0.3, code.spurSide);
+          ink.push(`<path d="${sp.d}"/>`);
+        }
         if (nr() < 0.5) light.push(`<path d="${smooth(t.pts.slice(0, Math.ceil(t.pts.length * 0.7)), false)}" stroke="${SHEEN}" stroke-opacity=".4" stroke-width=".9" fill="none" transform="translate(${f(nr.range(-1.5, 1.5))} ${f(nr.range(-1.5, 1.5))})"/>`);
       }
     });
-    if (n.role === "relation") {
-      // relation type: beads along a short spike (1 to 3) and the side of its hook
-      const beads = 1 + (n.rel % 3), side = n.rel < 3 ? 1 : n.rel < 6 ? -1 : 0;
-      for (let b = 1; b <= beads; b++) ink.push(circle(at(n.angle, s.r - (14 + b * 13) * scale), (5 - b) * scale + 1.5));
-      if (side) ink.push(`<path d="${tendril(at(n.angle, s.r - 20 * scale), inward + side * 1.2, 26 * scale, 4 * scale, nr, 2.2).d}"/>`);
-    }
     if (opt.labels) {
       const q = at(n.angle, s.r + (n.role === "patient" ? -70 : 92) * scale);
       labels.push(`<text x="${f(q[0])}" y="${f(q[1])}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="13" letter-spacing="2" fill="${LIGHT}" stroke="#ECE8DF" stroke-width="3.5" stroke-opacity=".7" paint-order="stroke">${esc(n.lemma.toUpperCase())}</text>`);
     }
   });
+
+  /* ---- sector guides, drawn with the labels ---- */
+  if (opt.labels) {
+    for (let k = 0; k < 12; k++) {
+      const a0 = L.rotation + (k - 0.5) * SECTOR_STEP, p1 = at(a0, 150), p2 = at(a0, 470), q = at(L.rotation + k * SECTOR_STEP, 488);
+      geo.push(`<path d="M${f(p1[0])} ${f(p1[1])}L${f(p2[0])} ${f(p2[1])}" stroke="${LIGHT}" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="2 6"/>`);
+      labels.push(`<text x="${f(q[0])}" y="${f(q[1] + 4)}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="11" letter-spacing="1" fill="${COPPER}" fill-opacity=".85">${k + 1}</text>`);
+    }
+  }
 
   /* ---- chords: filaments that tie roles across the interior ---- */
   L.chords.forEach(([a, b], k) => {
