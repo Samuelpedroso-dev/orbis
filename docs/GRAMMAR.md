@@ -91,4 +91,4 @@ Every glyph carries a ring of small dots at its edge. Each dot is one bit. The r
 
 `readRaster(gray, size, lang)` takes a grayscale picture, finds the fiducial, samples every cell and returns the concepts, so a PNG or JPG of a glyph can be read without the code. It works on the whole, uncropped picture. In tests every concept in 8 sentences across the 4 modes was recovered (140 of 140), and a 700 pixel picture still reads.
 
-Limits. The picture gives concept paths, roles, tense, negation and question. Exact surface wording that the tree does not hold (names, rare words) is shown as spelled and is not recoverable. The tree has 713 concepts, far from the 2034 of Wilkins. No human learning test has been done yet.
+Limits. The picture gives concept paths, roles, tense, negation and question. Exact surface wording that the tree does not hold (names, rare words) is shown as spelled and is not recoverable. The tree has 2176 concepts, about the 2034 species of Wilkins, though with far fewer word senses per concept. No human learning test has been done yet.
