@@ -88,3 +88,7 @@ The code is MIT, see [LICENSE](LICENSE).
 Built by [Samuel Pedroso](https://github.com/Samuelpedroso-dev) · [LinkedIn](https://linkedin.com/in/samuelpedroso)
 
 </div>
+
+## Reading a glyph from its picture
+
+Each glyph has a ring of dots at its edge that stores the concepts of every sector. Drop a PNG or JPG of a full glyph in the decode area and ORBIS reads the meaning back in either language. See docs/GRAMMAR.md and docs/SISTEMA.md.

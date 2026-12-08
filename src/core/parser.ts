@@ -61,6 +61,11 @@ function findVerbEn(toks: Tok[], from: number, to: number): VerbHit | null {
     }
     if (w === "to" && enVerb(toks[i + 1]?.w || "")) continue;
     const v = enVerb(w);
+    // "want to learn", "need to go": the modal is kept as a modifier, the infinitive is the predicate
+    if (v && ["want", "need", "like", "try", "wish", "hope", "love"].includes(v.lemma) && toks[i + 1]?.w === "to" && enVerb(toks[i + 2]?.w || "")) {
+      const v2 = enVerb(toks[i + 2].w)!;
+      return { i: i + 2, lemma: v2.lemma, tense: v.tense, person: 0, copula: false, neg: false, consumed: [i, i + 1, i + 2], modal: v.lemma } as VerbHit & { modal: string };
+    }
     if (v && !EN.pron.has(w)) {
       // "going to X" expresses future
       if (v.lemma === "go" && w === "going" && toks[i + 1]?.w === "to" && enVerb(toks[i + 2]?.w || "")) {

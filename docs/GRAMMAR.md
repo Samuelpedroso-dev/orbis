@@ -84,3 +84,11 @@ Sector 1 is at the crown and the numbers run clockwise. Every strand, root, coor
 A word resolves to a concept path `genus.difference.species` through `src/core/ontology.ts`. The genus picks the stroke family, which is the tendril count (2 to 5), the side of the curl and one of five tip forms. The difference picks the number of spurs (0 to 3) and their side. The species picks the length and the shape of the nucleus. A word that is not in the tree is drawn as a spelled word, a small plain nucleus with a hollow ring and one short tendril.
 
 This replaces the earlier rule that took the tendril count from a hash of the word.
+
+## Margin code and the picture reader
+
+Every glyph carries a ring of small dots at its edge. Each dot is one bit. The ring is split into the same 12 sectors as the glyph, and each sector holds two cells per strand, with 16 bits per cell: present, genus (6 bits), difference (3), species (4), spelled (1) and parity (1). Sector 12 of the first strand holds the header, with tense, mood, negation and how strands join (none, and, but, nested). Three fiducial dots mark the rotation.
+
+`readRaster(gray, size, lang)` takes a grayscale picture, finds the fiducial, samples every cell and returns the concepts, so a PNG or JPG of a glyph can be read without the code. It works on the whole, uncropped picture. In tests every concept in 8 sentences across the 4 modes was recovered (140 of 140), and a 700 pixel picture still reads.
+
+Limits. The picture gives concept paths, roles, tense, negation and question. Exact surface wording that the tree does not hold (names, rare words) is shown as spelled and is not recoverable. The tree has 713 concepts, far from the 2034 of Wilkins. No human learning test has been done yet.

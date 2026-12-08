@@ -1,6 +1,6 @@
 /** The engine workspace: input, modes, options, the stage, analysis, export and history. */
 import gsap from "gsap";
-import { nodeCount, read, conceptCoverage, MODES, decodeAny, defaultSeed, encode, generate, layout, metrics, parse, render, seedHex, svgFor, toJSON, type Glyph, type Lang, type Mode } from "../core";
+import { readRaster, readingText, nodeCount, read, conceptCoverage, MODES, decodeAny, defaultSeed, encode, generate, layout, metrics, parse, render, seedHex, svgFor, toJSON, type Glyph, type Lang, type Mode } from "../core";
 import { parseSeed } from "../core/random";
 import { copyText, glyphOf, loadHistory, pushHistory, saveFile, saveHistory, svgToPng, type Saved } from "./io";
 
@@ -168,13 +168,29 @@ export function initEngine(): EngineApi {
     catch (e: any) { state(e?.message || "This could not be decoded.", true, "Could not decode"); }
   };
   $("decodeBtn").onclick = () => doDecode(($<HTMLTextAreaElement>("decodeIn")).value);
+  const isImage = (f: File) => /^image\/(png|jpe?g|webp)$/.test(f.type);
+  const readImage = async (f: File) => {
+    try {
+      const bmp = await createImageBitmap(f); const N = 1000;
+      const cv = document.createElement("canvas"); cv.width = N; cv.height = N;
+      const cx = cv.getContext("2d")!; cx.fillStyle = "#fff"; cx.fillRect(0, 0, N, N);
+      const k = Math.min(N / bmp.width, N / bmp.height); cx.drawImage(bmp, (N - bmp.width * k) / 2, (N - bmp.height * k) / 2, bmp.width * k, bmp.height * k);
+      const px = cx.getImageData(0, 0, N, N).data, g = new Uint8Array(N * N);
+      for (let i = 0; i < g.length; i++) g[i] = (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) | 0;
+      const lang: Lang = (cur?.lang as Lang) || "en";
+      const r = readRaster(g, N, lang);
+      if (!r.ok) { state("The margin code was not found. Use a full, uncropped picture of the glyph.", true, "Could not read"); return; }
+      state(readingText(r, lang), false, "Read from the picture");
+    } catch { state("This picture could not be read.", true, "Could not read"); }
+  };
   $<HTMLInputElement>("decodeFile").addEventListener("change", async (e) => {
     const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
-    doDecode(await f.text()); (e.target as HTMLInputElement).value = "";
+    if (isImage(f)) await readImage(f); else doDecode(await f.text());
+    (e.target as HTMLInputElement).value = "";
   });
   const stage = $("stage");
   stage.addEventListener("dragover", (e) => e.preventDefault());
-  stage.addEventListener("drop", async (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) doDecode(await f.text()); });
+  stage.addEventListener("drop", async (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) { if (isImage(f)) await readImage(f); else doDecode(await f.text()); } });
 
   /* ----- export ----- */
   const confirm = (t: string) => { const c = $("confirm"); c.textContent = t; c.classList.add("on"); clearTimeout((confirm as any).t); (confirm as any).t = setTimeout(() => c.classList.remove("on"), 1800); };

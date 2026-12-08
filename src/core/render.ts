@@ -3,6 +3,7 @@
  * Pure string building, so it runs in the browser, in workers and in tests.
  */
 import { fnv1a, mix, rng, type Rng } from "./random";
+import { cellsOf, slotAngle, slotRadius, COLS, MARK_RADIUS, FIDUCIAL_R, FIDUCIAL_DA, FIDUCIAL_AT } from "./marks";
 import { SECTOR_STEP, type GNode, type Layout, type Strand } from "./grammar";
 
 export interface RenderOptions {
@@ -12,6 +13,8 @@ export interface RenderOptions {
   texture?: boolean;
   /** draw the role labels next to the nodes */
   labels?: boolean;
+  /** draw the margin code that lets a reader recover the meaning from the picture (default on) */
+  marks?: boolean;
   /** unique prefix for ids inside the svg */
   id?: string;
   /** encoded payload stored in the svg metadata */
@@ -283,6 +286,17 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
     }
   }
 
+  /* ---- margin code ---- */
+  const marks: string[] = [];
+  if (opt.marks !== false) {
+    for (const c of cellsOf(L)) c.bits.forEach((b, i) => {
+      if (!b) return;
+      const col = i % COLS, row = Math.floor(i / COLS), p = at(slotAngle(L.rotation, c.sector, col), slotRadius(c.strand, c.cell, row));
+      marks.push(circle(p, MARK_RADIUS));
+    });
+    for (const d of [-1, 0, 1]) marks.push(circle(at(L.rotation + FIDUCIAL_AT + d * FIDUCIAL_DA, FIDUCIAL_R), MARK_RADIUS + 0.6));
+  }
+
   const defs = `<defs>
 ${opt.texture === false ? "" : `<filter id="${id}-ink" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${L.seed % 997}"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>`}
 </defs>`;
@@ -290,7 +304,7 @@ ${opt.texture === false ? "" : `<filter id="${id}-ink" color-interpolation-filte
   const meta = opt.meta ? `<metadata><orbis xmlns="https://orbis.local/schema">${esc(opt.meta)}</orbis></metadata>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" data-mode="${L.mode}" data-seed="${L.seed >>> 0}">${meta}${defs}${bg}`
     + `<g class="o-ink" fill="${INK}"${opt.texture === false ? "" : ` filter="url(#${id}-ink)"`}>${ink.join("")}</g>`
-    + `<g class="o-light">${light.join("")}</g><g class="o-geo">${geo.join("")}</g><g class="o-labels">${labels.join("")}</g></svg>`;
+    + `<g class="o-marks" fill="${INK}">${marks.join("")}</g><g class="o-light">${light.join("")}</g><g class="o-geo">${geo.join("")}</g><g class="o-labels">${labels.join("")}</g></svg>`;
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]!));

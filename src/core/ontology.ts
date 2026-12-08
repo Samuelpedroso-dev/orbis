@@ -166,6 +166,17 @@ D future|futuro = future / futuro ; prophecy / profecia ; destiny / destino ; om
 # whole and part|todo e parte
 D whole|todo = whole thing / totalidade ; everything whole / universo ; circle whole / ciclo ; one whole / unidade ; world whole / cosmos ; sum / soma ; fullness / plenitude ; limit / limite
 D piece|pedaço = piece / pedaço ; half part / fatia ; fragment / fragmento ; drop / gota ; grain / grão ; thread / fio ; knot / nó ; link / elo
+
+# posture and travel|postura e viagem
+D posture|postura = sit / sentar ; stand / levantar ; lie, lie down / deitar ; kneel / ajoelhar ; bow / curvar
+D passage|passagem = swim / nadar ; drive / dirigir ; ride / cavalgar ; visit / visitar ; turn / virar ; change / mudar, trocar
+D handling|manuseio = catch / pegar, apanhar ; hit / bater ; wash / lavar ; wipe / limpar ; fold / dobrar ; tie / amarrar
+
+# measure of being|medida do ser
+D strength|força = strong / forte ; weak / fraco ; hard / duro ; soft / macio ; heavy / pesado ; light weight / leve
+D pace|ritmo = fast, quick / rápido, rapido ; slow / lento ; early / cedo ; late / tarde ; suddenly / de repente
+D fullness|plenitude = full / cheio ; low / raso ; deep / fundo ; together / juntos, junto ; wealth, money / dinheiro, riqueza ; heaven / paraíso, paraiso
+D age and shade|idade e tom = young / jovem ; dark / escuro ; false / falso ; win / vencer ; which / qual
 `;
 
 export interface Species { g: number; d: number; s: number; en: string[]; pt: string[] }

@@ -80,3 +80,5 @@ export function conceptCoverage(g: Glyph): number {
   const items = read(g).filter((i) => i.role !== "modifier");
   return items.length ? items.filter((i) => !i.spelled).length / items.length : 1;
 }
+
+export { readRaster, readingText } from "./reader";
