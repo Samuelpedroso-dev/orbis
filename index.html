@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIS</title>
+<meta name="claude:search" content="ORBIS is an experimental computational writing system that turns a sentence into an original circular ink glyph. A cinematic dark website with a hero glyph on orbital guides, a scroll scene that turns the orbit into a semantic graph, a working engine with four rendering modes, export and decoding, a methodology section and a glyph archive.">
+<meta name="description" content="A language without borders. An experimental system for encoding meaning into form.">
+<link rel="icon" href="./brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},5000)}</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#discover" aria-label="ORBIS home">ORBIS</a>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <span class="nav-kicker">Language engine <span class="dash">—</span> Experiment 001</span>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#engine" data-nav="engine">Engine</a>
+    <a href="#research" data-nav="research">Research</a>
+    <a href="#docs" data-nav="docs">Documentation</a>
+    <a href="#about" data-nav="about">About</a>
+  </nav>
+  <span class="status" id="status"><i></i>Engine online</span>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- 01 DISCOVER -->
+<section class="hero" id="discover" aria-label="Discover">
+  <div class="hero-bg" aria-hidden="true"><img src="./img/atmosphere.webp" alt="" fetchpriority="high"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-art" id="heroArt" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <img class="hero-glyph" id="heroGlyph" src="./img/glyph-01.webp" alt="">
+    <svg class="orbit" id="orbit" viewBox="0 0 1200 1200" fill="none">
+      <g class="orbit-rot" id="orbitRot">
+        <circle class="draw" cx="600" cy="600" r="430" stroke="#D9D6CE" stroke-opacity=".34"/>
+        <circle class="draw" cx="600" cy="600" r="475" stroke="#D9D6CE" stroke-opacity=".34" stroke-dasharray="2 12"/>
+        <circle class="draw" cx="600" cy="600" r="350" stroke="#D9D6CE" stroke-opacity=".16"/>
+        <path class="arc-light draw" d="M330 210A475 475 0 0 1 1010 360" stroke="#EDE7DC" stroke-opacity=".75" stroke-width="2.2"/>
+        <path class="arc-light draw" d="M320 1000A475 475 0 0 1 170 640" stroke="#EDE7DC" stroke-opacity=".5" stroke-width="1.6"/>
+        <g class="nodes">
+          <circle cx="600" cy="125" r="4" fill="#E6E1D8"/><circle cx="1075" cy="600" r="4" fill="#E6E1D8"/><circle cx="600" cy="1075" r="4" fill="#E6E1D8"/><circle cx="125" cy="600" r="4" fill="#E6E1D8"/>
+          <circle cx="936" cy="264" r="3" fill="#E6E1D8"/><circle cx="264" cy="936" r="3" fill="#E6E1D8"/>
+        </g>
+      </g>
+      <path class="axis draw" d="M600 110V1120M60 600H1150" stroke="#D9D6CE" stroke-opacity=".18"/>
+      <path class="draw" d="M600 72v34M1094 600h-34" stroke="#C66B52" stroke-width="2" stroke-opacity=".85"/>
+      <path class="copper-arc draw" d="M905 905A430 430 0 0 0 1010 760" stroke="#C66B52" stroke-width="1.4" stroke-opacity=".8"/>
+      <g class="sat" id="sats">
+        <circle r="5" fill="#C66B52"><animateMotion dur="120s" repeatCount="indefinite" path="M600 125A475 475 0 1 1 599.9 125"/></circle>
+        <circle r="3" fill="#E6E1D8"><animateMotion dur="96s" repeatCount="indefinite" path="M600 170A430 430 0 1 0 600.1 170"/></circle>
+        <circle r="2.5" fill="#E6E1D8" opacity=".7"><animateMotion dur="140s" repeatCount="indefinite" path="M250 600A350 350 0 1 1 250 600.1"/></circle>
+      </g>
+      <circle cx="600" cy="600" r="5" fill="#E6E1D8" class="core"/>
+      <circle cx="600" cy="600" r="13" stroke="#E6E1D8" stroke-opacity=".35" class="core"/>
+    </svg>
+    <span class="flare" aria-hidden="true"></span>
+  </div>
+
+  <div class="hero-copy">
+    <h1 class="headline" id="headline"><span class="line"><span>A language</span></span><span class="line"><span>without borders.</span></span></h1>
+    <p class="lede" id="lede">An experimental system for<br>encoding meaning into form.</p>
+    <div class="ctas" id="ctas">
+      <a class="btn" href="#engine">Enter the engine <svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></a>
+      <span class="cta-sep" aria-hidden="true"></span>
+      <a class="link" href="#structure">Explore the glyph</a>
+    </div>
+  </div>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-dot"></span><span class="rail-tick"></span><span class="rail-bar"><i id="railFill"></i></span>
+    <span class="rail-text">Semantic form <span class="slash">/</span> 001</span>
+  </aside>
+
+  <div class="sections" id="sections">
+    <div class="sections-line"><i id="progress"></i><b id="progressDot"></b></div>
+    <a href="#discover" data-step="0" class="on"><em>01</em> — <span>Discover</span></a>
+    <a href="#structure" data-step="1"><em>02</em> — <span>Structure</span></a>
+    <a href="#engine" data-step="2"><em>03</em> — <span>Encode</span></a>
+    <a href="#explore" data-step="3"><em>04</em> — <span>Explore</span></a>
+    <span class="scroll-hint"><svg viewBox="0 0 16 26" aria-hidden="true"><rect x=".5" y=".5" width="15" height="25" rx="7.5" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect class="wheel" x="7" y="6" width="2" height="5" rx="1" fill="currentColor"/></svg>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- 02 STRUCTURE -->
+<section class="structure" id="structure" aria-labelledby="structTitle">
+  <div class="structure-pin" id="structurePin">
+    <div class="structure-copy">
+      <p class="eyebrow"><em>02</em> Structure</p>
+      <h2 class="h2" id="structTitle">From orbit<br><i>to meaning.</i></h2>
+      <ol class="steps" id="structSteps">
+        <li class="on"><b>Orbit</b><span>Every proposition is a strand. The predicate sits at the crown, the agent and the patient two thirds of a turn away on either side.</span></li>
+        <li><b>Roles</b><span>Direction carries the role. Agents push ink outward, patients pull it inward, the predicate crosses the strand.</span></li>
+        <li><b>Graph</b><span>Unfolded, the same glyph is a semantic graph. Nothing in the drawing is decorative noise without a rule behind it.</span></li>
+      </ol>
+    </div>
+    <div class="structure-stage">
+      <div class="graph-box"><div class="structure-glyph" id="structGlyph" aria-hidden="true"></div>
+      <svg id="graph" viewBox="0 0 800 800" role="img" aria-label="The orbit of a glyph unfolding into its semantic graph for the sentence The beginning contains the end">
+        <circle class="g-ring" cx="400" cy="400" r="250" fill="none" stroke="#D9D6CE" stroke-opacity=".5"/>
+        <circle class="g-ring2" cx="400" cy="400" r="290" fill="none" stroke="#D9D6CE" stroke-opacity=".22" stroke-dasharray="2 10"/>
+        <g id="gEdges" stroke="#D9D6CE" stroke-opacity=".55" fill="none"></g>
+        <g id="gNodes"></g>
+      </svg></div>
+      <p class="structure-caption">Example sentence <span>“The beginning contains the end.”</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ENCODE -->
+<section class="engine" id="engine" aria-labelledby="engineTitle">
+  <div class="engine-head">
+    <p class="eyebrow"><em>03</em> Encode</p>
+    <h2 class="h2" id="engineTitle">The engine</h2>
+    <p class="engine-sub">Type a short sentence in English or Portuguese. The parser builds a semantic structure, the grammar turns it into a radial composition and the renderer draws it as vector ink.</p>
+  </div>
+
+  <div class="workspace" id="workspace">
+    <aside class="panel panel-left" id="panelLeft" aria-label="Input">
+      <div class="block">
+        <label class="label" for="input"><span>Input</span><em>01</em></label>
+        <div class="field">
+          <textarea id="input" rows="3" maxlength="240" spellcheck="false">The beginning contains the end.</textarea>
+          <span class="count" id="count">31 / 240</span>
+        </div>
+      </div>
+      <div class="block">
+        <label class="label" for="lang"><span>Language</span></label>
+        <div class="select">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M1.5 8h13M8 1.5c2.2 2 2.2 11 0 13M8 1.5c-2.2 2-2.2 11 0 13" fill="none" stroke="currentColor"/></svg>
+          <select id="lang"><option value="auto">Auto detect</option><option value="en">English</option><option value="pt">Português</option></select>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span>Rendering mode</span><em>02</em></p>
+        <div class="modes" id="modes" role="radiogroup" aria-label="Rendering mode"></div>
+      </div>
+      <div class="block">
+        <p class="label"><span>Options</span></p>
+        <label class="toggle"><span>High fidelity</span><input type="checkbox" id="optFid" checked><i></i></label>
+        <label class="toggle"><span>Show semantics</span><input type="checkbox" id="optSem"><i></i></label>
+        <label class="toggle"><span>Enable animation</span><input type="checkbox" id="optAnim" checked><i></i></label>
+      </div>
+      <div class="block">
+        <label class="label" for="seed"><span>Seed</span><em id="seedState">auto</em></label>
+        <div class="seed">
+          <input id="seed" spellcheck="false" autocomplete="off" aria-describedby="seedHelp">
+          <button class="icon-btn" id="reseed" type="button" title="New seed" aria-label="New seed"><svg viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 2v3.2h-3.2" fill="none" stroke="currentColor"/></svg></button>
+          <button class="icon-btn" id="autoseed" type="button" title="Seed from meaning" aria-label="Seed from meaning"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg></button>
+        </div>
+        <small class="help" id="seedHelp">Same meaning, mode and seed always draw the same glyph.</small>
+      </div>
+      <button class="generate" id="generate" type="button">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16M3.5 3.5l11 11M14.5 3.5l-11 11" stroke="currentColor" stroke-width=".9"/></svg>
+        <span>Generate symbol</span>
+        <svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
+      </button>
+      <p class="hint">Press Enter to generate · Shift Enter for a new line</p>
+      <details class="decode">
+        <summary>Decode a glyph</summary>
+        <textarea id="decodeIn" rows="2" placeholder="Paste an ORB1 code, or drop an exported SVG or JSON" spellcheck="false" aria-label="Code to decode"></textarea>
+        <div class="row"><button class="ghost" id="decodeBtn" type="button">Decode</button><label class="ghost file">Load file<input type="file" id="decodeFile" accept=".svg,.json,application/json,image/svg+xml"></label></div>
+      </details>
+      <div class="orbit-mini" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#D9D6CE" stroke-opacity=".4"/><circle cx="40" cy="40" r="22" fill="none" stroke="#D9D6CE" stroke-opacity=".2" stroke-dasharray="2 5"/><path d="M40 4v72M4 40h72" stroke="#D9D6CE" stroke-opacity=".2"/><circle cx="40" cy="10" r="2" fill="#C66B52"/></svg>
+        <span>A new way<br>to understand<br>the unknown</span>
+      </div>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <svg class="stage-guides" viewBox="0 0 1000 1000" aria-hidden="true">
+        <circle cx="500" cy="500" r="420" fill="none" stroke="#D9D6CE" stroke-opacity=".12"/>
+        <path d="M500 20v960M20 500h960" stroke="#D9D6CE" stroke-opacity=".1" stroke-dasharray="3 9"/>
+        <path d="M80 500h24M896 500h24M500 80v24M500 896v24" stroke="#D9D6CE" stroke-opacity=".4"/>
+      </svg>
+      <div class="glyph-wrap" id="glyphWrap"><div class="glyph" id="glyph" role="img" aria-label="Generated glyph"></div></div>
+      <div class="stage-state" id="stageState" role="status" aria-live="polite"></div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomVal">100%</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomFit" class="fit" aria-label="Reset zoom"><svg viewBox="0 0 16 16"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor"/></svg></button>
+      </div>
+      <p class="quote">“Language is not just a tool,<br>but a bridge between worlds.” <span>— ORBIS</span></p>
+    </div>
+
+    <aside class="panel panel-right" id="panelRight" aria-label="Analysis">
+      <div class="block">
+        <p class="label"><span>Symbol analysis</span><em>03</em></p>
+        <div class="analysis">
+          <div class="thumb" id="thumb"></div>
+          <dl class="stats">
+            <dt>Structure</dt><dd id="mStructure">—</dd>
+            <dt>Confidence</dt><dd id="mConfidence">—</dd>
+            <dt>Entropy</dt><dd id="mEntropy">—</dd>
+            <dt>Seed</dt><dd id="mSeed">—</dd>
+          </dl>
+        </div>
+        <small class="help">Confidence is the share of words the parser placed in the structure. Entropy is measured on the encoded payload.</small>
+      </div>
+      <div class="block">
+        <p class="label"><span>Semantic representation</span><em>04</em></p>
+        <ul class="tree" id="tree"></ul>
+        <p class="sub-label">Relations</p>
+        <div class="chips" id="chips"></div>
+        <p class="note" id="parseNote"></p>
+      </div>
+      <div class="block">
+        <p class="label"><span>Encoding</span></p>
+        <code class="code" id="code" tabindex="0"></code>
+      </div>
+      <div class="block">
+        <p class="label"><span>Export</span><em>05</em></p>
+        <div class="exports">
+          <button type="button" data-export="svg"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="none" stroke="currentColor"/></svg>SVG</button>
+          <button type="button" data-export="png"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="none" stroke="currentColor"/></svg>PNG</button>
+          <button type="button" data-export="json"><svg viewBox="0 0 16 16"><path d="M6 2C4 2 4 3 4 5s-1 3-2 3c1 0 2 1 2 3s0 3 2 3M10 2c2 0 2 1 2 3s1 3 2 3c-1 0-2 1-2 3s0 3-2 3" fill="none" stroke="currentColor"/></svg>JSON</button>
+          <button type="button" data-export="code" aria-label="Copy code"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor"/><path d="M11 5V2H2v9h3" fill="none" stroke="currentColor"/></svg></button>
+        </div>
+        <span class="confirm" id="confirm" role="status" aria-live="polite"></span>
+      </div>
+    </aside>
+
+    <div class="history" id="historyBar" aria-label="History">
+      <p class="label"><span>History</span><em id="histCount">00</em></p>
+      <div class="hist-track" id="histTrack"></div>
+      <div class="hist-nav"><button type="button" id="histPrev" aria-label="Previous">‹</button><span id="histPage">1 / 1</span><button type="button" id="histNext" aria-label="Next">›</button></div>
+      <button type="button" class="save" id="saveGlyph"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v14l-4-3-4 3z" fill="none" stroke="currentColor"/></svg>Save glyph <b>+</b></button>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research" aria-labelledby="researchTitle">
+  <div class="research-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><em>R</em> Research</p>
+    <h2 class="h2" id="researchTitle">Meaning, drawn<br><i>under rules.</i></h2>
+    <p class="research-lede">ORBIS separates five layers that are usually blurred together. Each one can be inspected, tested and replaced on its own.</p>
+    <ol class="method" id="method">
+      <li><em>01</em><h3>Linguistic input</h3><p>A short English or Portuguese sentence. The text itself is kept, but nothing downstream reads it again.</p></li>
+      <li><em>02</em><h3>Semantic representation</h3><p>A rule based parser extracts propositions, predicates, agents, patients, relations, modifiers, tense, negation and mood into a small explicit schema.</p></li>
+      <li><em>03</em><h3>Symbolic grammar</h3><p>The schema becomes a radial composition. Role sets the position and direction, word identity sets the tendril signature, hierarchy sets the strand.</p></li>
+      <li><em>04</em><h3>Deterministic rendering</h3><p>A seeded generator draws vector ink. Same structure, mode and seed always produce the same SVG, byte for byte.</p></li>
+      <li><em>05</em><h3>Reversible decoding</h3><p>Every glyph carries its structure in a checksummed code, inside the SVG and the JSON. Decoding returns exactly what was stored.</p></li>
+    </ol>
+    <div class="limits" id="limits">
+      <h3>Limitations, stated plainly</h3>
+      <ul>
+        <li>The parser covers short declarative sentences and questions, one verb per clause, one level of “that / que”, and two coordinated clauses. Passive voice, relative clauses and idioms are not understood.</li>
+        <li>Confidence is a coverage score, not a probability that the meaning is right.</li>
+        <li>Decoding reads the embedded structure. ORBIS cannot infer the meaning of a glyph it did not produce, and no one should claim otherwise.</li>
+        <li>Lemmas are kept in the source language. ORBIS encodes structure, it does not translate words between languages.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 EXPLORE -->
+<section class="explore" id="explore" aria-labelledby="exploreTitle">
+  <div class="wrap">
+    <div class="explore-head">
+      <div><p class="eyebrow"><em>04</em> Explore</p><h2 class="h2" id="exploreTitle">Glyph archive</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by mode"></div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <p class="empty" id="galleryEmpty" hidden>No glyphs in this mode yet. Generate one in the engine and save it.</p>
+  </div>
+</section>
+
+<!-- DOCUMENTATION -->
+<section class="docs" id="docs" aria-labelledby="docsTitle">
+  <div class="wrap">
+    <p class="eyebrow"><em>D</em> Documentation</p>
+    <h2 class="h2" id="docsTitle">The grammar</h2>
+    <div class="docs-grid">
+      <div class="docs-table" role="table" aria-label="Glyph grammar">
+        <div role="row"><span role="columnheader">Meaning</span><span role="columnheader">Visual feature</span></div>
+        <div role="row"><span role="cell">Proposition</span><span role="cell">A strand of ink around the centre</span></div>
+        <div role="row"><span role="cell">Coordinated clause</span><span role="cell">A parallel partial strand, outside for and, inside for but</span></div>
+        <div role="row"><span role="cell">Nested clause</span><span role="cell">An inner ring tied to the predicate by a filament</span></div>
+        <div role="row"><span role="cell">Predicate</span><span role="cell">Crown node, ink crossing the strand both ways</span></div>
+        <div role="row"><span role="cell">Agent</span><span role="cell">Node at minus 117°, tendrils pushing outward</span></div>
+        <div role="row"><span role="cell">Patient</span><span role="cell">Node at plus 117°, tendrils pulling inward</span></div>
+        <div role="row"><span role="cell">Word identity</span><span role="cell">Tendril count from a hash of the lemma, two to five</span></div>
+        <div role="row"><span role="cell">Modifier</span><span role="cell">Satellite droplet beside its head</span></div>
+        <div role="row"><span role="cell">Relation</span><span role="cell">Node opposite the predicate, one to three beads and a hook side for its type</span></div>
+        <div role="row"><span role="cell">Tense</span><span role="cell">Centre mark, dot for past, ring for future, empty for present</span></div>
+        <div role="row"><span role="cell">Negation</span><span role="cell">A cut in the strand opposite the predicate</span></div>
+        <div role="row"><span role="cell">Question</span><span role="cell">The root strand stays open</span></div>
+      </div>
+      <div class="docs-side">
+        <h3>Modes</h3>
+        <p><b>ORBIS</b> organic ink, full splash. <b>NEXUS</b> the same structure with its graph drawn over it. <b>AETHER</b> one open calligraphic stroke. <b>CHRONOS</b> time rings, the lit ring marks the tense.</p>
+        <h3>Codes</h3>
+        <p>A glyph code looks like <code>ORB1.payload.checksum</code>. The payload holds the schema version, the input, the language, the semantic structure, the mode and the seed.</p>
+        <h3>Keyboard</h3>
+        <p>Enter generates. Arrow keys move through modes. Every control is reachable with Tab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="about">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#discover">ORBIS</a>
+      <p class="footer-lede">An experimental computational writing system. Inspired by the atmosphere of the film Arrival (2016). It does not reproduce its alien script and does not decode any unknown language.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Project</h4><a href="#engine">Engine</a><a href="#research">Research</a><a href="#explore">Archive</a><a href="#docs">Documentation</a></div>
+      <div><h4>Build</h4><span>TypeScript · Vite</span><span>GSAP · ScrollTrigger · Lenis</span><span>SVG renderer, no external AI</span></div>
+      <div><h4>Author</h4><span>Samuel Pedroso</span><a href="https://github.com/Samuelpedroso-dev" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/samuelpedroso" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>ORBIS v1.0 · Experiment 001</span><span>A language without borders.</span></div>
+</footer>
+
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

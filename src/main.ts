@@ -1,0 +1,18 @@
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { heroIdle, heroIntro, initScroll, reduced, scrollScenes } from "./motion";
+import { initEngine } from "./ui/engine";
+import { initArchive } from "./ui/archive";
+import { initStructure } from "./ui/structure";
+
+initScroll();
+heroIntro();
+heroIdle();
+initStructure(reduced);
+const engine = initEngine();
+const archive = initArchive((g) => engine.load(g, "Opened from the archive."), () => engine.history());
+engine.onHistory(() => archive.refresh());
+scrollScenes();
+
+// images and fonts change heights, so measure again once they land
+addEventListener("load", () => ScrollTrigger.refresh());
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
