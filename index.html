@@ -33,35 +33,32 @@
 <main>
 <!-- 01 DISCOVER -->
 <section class="hero" id="discover" aria-label="Discover">
-  <div class="hero-bg" aria-hidden="true"><img src="./img/atmosphere.webp" alt="" fetchpriority="high"></div>
-  <div class="hero-shade" aria-hidden="true"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
   <div class="hero-art" id="heroArt" aria-hidden="true">
-    <div class="hero-glow"></div>
-    <img class="hero-glyph" id="heroGlyph" src="./img/glyph-01.webp" alt="">
+    <div class="hero-glyph" id="heroGlyph"></div>
     <svg class="orbit" id="orbit" viewBox="0 0 1200 1200" fill="none">
       <g class="orbit-rot" id="orbitRot">
-        <circle class="draw" cx="600" cy="600" r="430" stroke="#D9D6CE" stroke-opacity=".34"/>
-        <circle class="draw" cx="600" cy="600" r="475" stroke="#D9D6CE" stroke-opacity=".34" stroke-dasharray="2 12"/>
-        <circle class="draw" cx="600" cy="600" r="350" stroke="#D9D6CE" stroke-opacity=".16"/>
-        <path class="arc-light draw" d="M330 210A475 475 0 0 1 1010 360" stroke="#EDE7DC" stroke-opacity=".75" stroke-width="2.2"/>
-        <path class="arc-light draw" d="M320 1000A475 475 0 0 1 170 640" stroke="#EDE7DC" stroke-opacity=".5" stroke-width="1.6"/>
+        <circle class="draw" cx="600" cy="600" r="430" stroke="#2a2a2e" stroke-opacity=".34"/>
+        <circle class="draw" cx="600" cy="600" r="475" stroke="#2a2a2e" stroke-opacity=".34" stroke-dasharray="2 12"/>
+        <circle class="draw" cx="600" cy="600" r="350" stroke="#2a2a2e" stroke-opacity=".16"/>
+        <path class="arc-light draw" d="M330 210A475 475 0 0 1 1010 360" stroke="#17171a" stroke-opacity=".75" stroke-width="2.2"/>
+        <path class="arc-light draw" d="M320 1000A475 475 0 0 1 170 640" stroke="#17171a" stroke-opacity=".5" stroke-width="1.6"/>
         <g class="nodes">
-          <circle cx="600" cy="125" r="4" fill="#E6E1D8"/><circle cx="1075" cy="600" r="4" fill="#E6E1D8"/><circle cx="600" cy="1075" r="4" fill="#E6E1D8"/><circle cx="125" cy="600" r="4" fill="#E6E1D8"/>
-          <circle cx="936" cy="264" r="3" fill="#E6E1D8"/><circle cx="264" cy="936" r="3" fill="#E6E1D8"/>
+          <circle cx="600" cy="125" r="4" fill="#17171a"/><circle cx="1075" cy="600" r="4" fill="#17171a"/><circle cx="600" cy="1075" r="4" fill="#17171a"/><circle cx="125" cy="600" r="4" fill="#17171a"/>
+          <circle cx="936" cy="264" r="3" fill="#17171a"/><circle cx="264" cy="936" r="3" fill="#17171a"/>
         </g>
       </g>
-      <path class="axis draw" d="M600 110V1120M60 600H1150" stroke="#D9D6CE" stroke-opacity=".18"/>
-      <path class="draw" d="M600 72v34M1094 600h-34" stroke="#C66B52" stroke-width="2" stroke-opacity=".85"/>
-      <path class="copper-arc draw" d="M905 905A430 430 0 0 0 1010 760" stroke="#C66B52" stroke-width="1.4" stroke-opacity=".8"/>
+      <path class="axis draw" d="M600 110V1120M60 600H1150" stroke="#2a2a2e" stroke-opacity=".18"/>
+      <path class="draw" d="M600 72v34M1094 600h-34" stroke="#B25A42" stroke-width="2" stroke-opacity=".85"/>
+      <path class="copper-arc draw" d="M905 905A430 430 0 0 0 1010 760" stroke="#B25A42" stroke-width="1.4" stroke-opacity=".8"/>
       <g class="sat" id="sats">
-        <circle r="5" fill="#C66B52"><animateMotion dur="120s" repeatCount="indefinite" path="M600 125A475 475 0 1 1 599.9 125"/></circle>
-        <circle r="3" fill="#E6E1D8"><animateMotion dur="96s" repeatCount="indefinite" path="M600 170A430 430 0 1 0 600.1 170"/></circle>
-        <circle r="2.5" fill="#E6E1D8" opacity=".7"><animateMotion dur="140s" repeatCount="indefinite" path="M250 600A350 350 0 1 1 250 600.1"/></circle>
+        <circle r="5" fill="#B25A42"><animateMotion dur="120s" repeatCount="indefinite" path="M600 125A475 475 0 1 1 599.9 125"/></circle>
+        <circle r="3" fill="#17171a"><animateMotion dur="96s" repeatCount="indefinite" path="M600 170A430 430 0 1 0 600.1 170"/></circle>
+        <circle r="2.5" fill="#17171a" opacity=".7"><animateMotion dur="140s" repeatCount="indefinite" path="M250 600A350 350 0 1 1 250 600.1"/></circle>
       </g>
-      <circle cx="600" cy="600" r="5" fill="#E6E1D8" class="core"/>
-      <circle cx="600" cy="600" r="13" stroke="#E6E1D8" stroke-opacity=".35" class="core"/>
+      <circle cx="600" cy="600" r="5" fill="#17171a" class="core"/>
+      <circle cx="600" cy="600" r="13" stroke="#17171a" stroke-opacity=".35" class="core"/>
     </svg>
-    <span class="flare" aria-hidden="true"></span>
   </div>
 
   <div class="hero-copy">
@@ -104,9 +101,9 @@
     <div class="structure-stage">
       <div class="graph-box"><div class="structure-glyph" id="structGlyph" aria-hidden="true"></div>
       <svg id="graph" viewBox="0 0 800 800" role="img" aria-label="The orbit of a glyph unfolding into its semantic graph for the sentence The beginning contains the end">
-        <circle class="g-ring" cx="400" cy="400" r="250" fill="none" stroke="#D9D6CE" stroke-opacity=".5"/>
-        <circle class="g-ring2" cx="400" cy="400" r="290" fill="none" stroke="#D9D6CE" stroke-opacity=".22" stroke-dasharray="2 10"/>
-        <g id="gEdges" stroke="#D9D6CE" stroke-opacity=".55" fill="none"></g>
+        <circle class="g-ring" cx="400" cy="400" r="250" fill="none" stroke="#2a2a2e" stroke-opacity=".5"/>
+        <circle class="g-ring2" cx="400" cy="400" r="290" fill="none" stroke="#2a2a2e" stroke-opacity=".22" stroke-dasharray="2 10"/>
+        <g id="gEdges" stroke="#2a2a2e" stroke-opacity=".55" fill="none"></g>
         <g id="gNodes"></g>
       </svg></div>
       <p class="structure-caption">Example sentence <span>“The beginning contains the end.”</span></p>
@@ -163,23 +160,18 @@
         <svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
       </button>
       <p class="hint">Press Enter to generate · Shift Enter for a new line</p>
-      <details class="decode">
-        <summary>Decode a glyph</summary>
-        <textarea id="decodeIn" rows="2" placeholder="Paste an ORB1 code, or drop an exported SVG or JSON" spellcheck="false" aria-label="Code to decode"></textarea>
-        <div class="row"><button class="ghost" id="decodeBtn" type="button">Decode</button><label class="ghost file">Load file<input type="file" id="decodeFile" accept=".svg,.json,application/json,image/svg+xml"></label></div>
-      </details>
       <div class="orbit-mini" aria-hidden="true">
-        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#D9D6CE" stroke-opacity=".4"/><circle cx="40" cy="40" r="22" fill="none" stroke="#D9D6CE" stroke-opacity=".2" stroke-dasharray="2 5"/><path d="M40 4v72M4 40h72" stroke="#D9D6CE" stroke-opacity=".2"/><circle cx="40" cy="10" r="2" fill="#C66B52"/></svg>
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#2a2a2e" stroke-opacity=".4"/><circle cx="40" cy="40" r="22" fill="none" stroke="#2a2a2e" stroke-opacity=".2" stroke-dasharray="2 5"/><path d="M40 4v72M4 40h72" stroke="#2a2a2e" stroke-opacity=".2"/><circle cx="40" cy="10" r="2" fill="#B25A42"/></svg>
         <span>A new way<br>to understand<br>the unknown</span>
       </div>
     </aside>
 
     <div class="stage" id="stage">
-      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="stage-bar" aria-hidden="true"><span>Text</span><i></i><span>Ink</span><i></i><span>Meaning</span></div>
       <svg class="stage-guides" viewBox="0 0 1000 1000" aria-hidden="true">
-        <circle cx="500" cy="500" r="420" fill="none" stroke="#D9D6CE" stroke-opacity=".12"/>
-        <path d="M500 20v960M20 500h960" stroke="#D9D6CE" stroke-opacity=".1" stroke-dasharray="3 9"/>
-        <path d="M80 500h24M896 500h24M500 80v24M500 896v24" stroke="#D9D6CE" stroke-opacity=".4"/>
+        <g class="spin"><circle cx="500" cy="500" r="470" fill="none" stroke="#2a2a2e" stroke-opacity=".22" stroke-dasharray="2 10"/><circle cx="500" cy="30" r="3.5" fill="#B25A42"/></g>
+        <g class="spin rev"><circle cx="500" cy="500" r="430" fill="none" stroke="#2a2a2e" stroke-opacity=".12"/><circle cx="930" cy="500" r="2.5" fill="#17171a"/></g>
+        <path d="M500 20v960M20 500h960" stroke="#2a2a2e" stroke-opacity=".1" stroke-dasharray="3 9"/>
       </svg>
       <div class="glyph-wrap" id="glyphWrap"><div class="glyph" id="glyph" role="img" aria-label="Generated glyph"></div></div>
       <div class="stage-state" id="stageState" role="status" aria-live="polite"></div>
@@ -187,7 +179,7 @@
         <button type="button" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomVal">100%</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button>
         <button type="button" id="zoomFit" class="fit" aria-label="Reset zoom"><svg viewBox="0 0 16 16"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor"/></svg></button>
       </div>
-      <p class="quote">“Language is not just a tool,<br>but a bridge between worlds.” <span>— ORBIS</span></p>
+      <p class="stage-meta" id="stageMeta" aria-hidden="true"></p>
     </div>
 
     <aside class="panel panel-right" id="panelRight" aria-label="Analysis">
@@ -225,6 +217,11 @@
         </div>
         <span class="confirm" id="confirm" role="status" aria-live="polite"></span>
       </div>
+      <details class="decode">
+        <summary>Decode a glyph</summary>
+        <textarea id="decodeIn" rows="2" placeholder="Paste an ORB1 code, or drop an exported SVG or JSON" spellcheck="false" aria-label="Code to decode"></textarea>
+        <div class="row"><button class="ghost" id="decodeBtn" type="button">Decode</button><label class="ghost file">Load file<input type="file" id="decodeFile" accept=".svg,.json,application/json,image/svg+xml"></label></div>
+      </details>
     </aside>
 
     <div class="history" id="historyBar" aria-label="History">
@@ -238,7 +235,6 @@
 
 <!-- RESEARCH -->
 <section class="research" id="research" aria-labelledby="researchTitle">
-  <div class="research-bg" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow"><em>R</em> Research</p>
     <h2 class="h2" id="researchTitle">Meaning, drawn<br><i>under rules.</i></h2>

@@ -28,11 +28,11 @@ export function initStructure(reduced: boolean) {
   NODES.forEach((n) => {
     pos[n.id] = { x: n.ring[0], y: n.ring[1] };
     const g = el("g", { class: "gn", transform: `translate(${n.ring[0]} ${n.ring[1]})` }, gN) as SVGGElement;
-    el("circle", { r: n.size * 2.4, fill: "none", stroke: "#D9D6CE", "stroke-opacity": 0.35 }, g);
-    el("circle", { r: n.size, fill: n.accent ? "#C66B52" : "#E8E4DC" }, g);
-    const t = el("text", { y: n.id === "prop" ? -30 : 34, "text-anchor": "middle", "font-size": 11, fill: "#E8E4DC", class: "gl" }, g);
+    el("circle", { r: n.size * 2.4, fill: "none", stroke: "#2a2a2e", "stroke-opacity": 0.35 }, g);
+    el("circle", { r: n.size, fill: n.accent ? "#B25A42" : "#17171a" }, g);
+    const t = el("text", { y: n.id === "prop" ? -30 : 34, "text-anchor": "middle", "font-size": 11, fill: "#17171a", class: "gl" }, g);
     t.textContent = n.label.toUpperCase();
-    const s = el("text", { y: n.id === "prop" ? -16 : 50, "text-anchor": "middle", "font-size": 9, fill: "#7f7b74", class: "gl" }, g);
+    const s = el("text", { y: n.id === "prop" ? -16 : 50, "text-anchor": "middle", "font-size": 9, fill: "#7d7970", class: "gl" }, g);
     s.textContent = n.sub.toUpperCase();
     nodeEls[n.id] = g;
   });

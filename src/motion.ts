@@ -39,16 +39,18 @@ export function heroIntro() {
   root.classList.remove("intro");
   if (reduced) return;
   draws.forEach((p) => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+  const host = $("#heroGlyph");
+  host.style.setProperty("--a", "0deg"); host.style.setProperty("--s", "-20deg");
+  host.classList.add("sweep");
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  tl.from(".hero-bg", { opacity: 0, scale: 1.06, duration: 1.6, ease: "power2.out" }, 0)
+  tl.from(".dust", { opacity: 0, duration: 2.2, ease: "power1.out" }, 0)
     .from(".grain", { opacity: 0, duration: 1.2 }, 0.1)
     .from("#nav", { opacity: 0, y: -10, duration: 0.9 }, 0.2)
     .to(draws, { strokeDashoffset: 0, duration: 1.5, stagger: 0.07, ease: "power2.inOut" }, 0.3)
     .from(dashed, { opacity: 0, duration: 1.2 }, 0.5)
     .from("#orbit .nodes circle, #orbit .core, #sats", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.6, stagger: 0.05 }, 0.9)
-    .from(".hero-glow", { opacity: 0, duration: 1.6 }, 0.5)
-    .from("#heroGlyph", { opacity: 0, scale: 0.94, filter: "blur(14px)", duration: 1.6, clearProps: "filter" }, 0.6)
-    .from(".flare", { opacity: 0, scale: 0.3, duration: 0.9 }, 1.5)
+    .fromTo(host, { scale: 0.94, opacity: 0.2, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1.9, clearProps: "filter" }, 0.5)
+    .fromTo(host, { "--a": "0deg" }, { "--a": "380deg", duration: 2.2, ease: "power2.inOut", onComplete: () => host.classList.remove("sweep") }, 0.5)
     .from("#headline .line > span", { yPercent: 112, duration: 1.1, stagger: 0.12, ease: "power4.out" }, 1.05)
     .from("#lede", { opacity: 0, y: 12, duration: 0.8 }, 1.5)
     .from("#ctas > *", { opacity: 0, y: 12, duration: 0.7, stagger: 0.08 }, 1.65)
@@ -62,20 +64,21 @@ export function heroIntro() {
 export function heroIdle() {
   const orbit = document.getElementById("orbit") as unknown as SVGSVGElement;
   if (reduced) { orbit.pauseAnimations?.(); return; }
+  // everything breathes on a different period, so nothing ever lines up twice
   gsap.to("#orbitRot", { rotation: 360, svgOrigin: "600 600", duration: 120, repeat: -1, ease: "none" });
-  gsap.to("#heroGlyph", { x: 1.5, y: -1.5, duration: 7, repeat: -1, yoyo: true, ease: "sine.inOut" });
-  gsap.to("#heroGlyph", { opacity: 0.93, duration: 5.5, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 3 });
-  gsap.to(".flare", { opacity: 0.75, scale: 0.92, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 3 });
+  gsap.to("#heroGlyph", { rotation: -360, duration: 160, repeat: -1, ease: "none" });
+  gsap.to("#heroGlyph", { scale: 1.018, duration: 5.6, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 2.4 });
+  gsap.to("#orbit", { scale: 1.01, duration: 7.4, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 2.4 });
+  gsap.to(".headline .line > span", { x: 5, duration: 6.5, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.9, delay: 3 });
   if (!fine) return;
   // tiny pointer parallax: at most 5px for the ink, 3px for the guides
-  const gx = gsap.quickTo("#heroGlyph", "xPercent", { duration: 1.2, ease: "power3.out" });
-  const gy = gsap.quickTo("#heroGlyph", "yPercent", { duration: 1.2, ease: "power3.out" });
-  const ox = gsap.quickTo("#orbit", "x", { duration: 1.4, ease: "power3.out" });
-  const oy = gsap.quickTo("#orbit", "y", { duration: 1.4, ease: "power3.out" });
-  const art = document.getElementById("heroArt")!;
+  const gx = gsap.quickTo("#heroArt", "x", { duration: 1.2, ease: "power3.out" });
+  const gy = gsap.quickTo("#heroArt", "y", { duration: 1.2, ease: "power3.out" });
+  const ox = gsap.quickTo("#orbit", "xPercent", { duration: 1.4, ease: "power3.out" });
+  const oy = gsap.quickTo("#orbit", "yPercent", { duration: 1.4, ease: "power3.out" });
   document.getElementById("discover")!.addEventListener("pointermove", (e) => {
-    const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5, w = art.clientWidth || 800;
-    gx((nx * 10 / w) * 100); gy((ny * 10 / w) * 100); ox(-nx * 6); oy(-ny * 6);
+    const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+    gx(nx * 10); gy(ny * 10); ox(-nx * 0.5); oy(-ny * 0.5);
   });
 }
 
@@ -97,7 +100,7 @@ export function scrollScenes() {
   gsap.timeline({ scrollTrigger: { trigger: "#discover", start: "top top", end: "bottom top", scrub: 0.6 } })
     .to(".hero-copy", { y: -90, opacity: 0, ease: "none" }, 0)
     .to(".hero-art", { scale: 1.08, yPercent: -46, ease: "none" }, 0)
-    .to(".hero-bg", { yPercent: 8, ease: "none" }, 0)
+    .to(".dust", { yPercent: 6, ease: "none" }, 0)
     .to(".rail", { opacity: 0, ease: "none" }, 0)
     .to("#railFill", { height: "100%", ease: "none" }, 0);
   // engine: panels arrive from opposite sides, the stage stays centred
@@ -107,10 +110,16 @@ export function scrollScenes() {
     .from("#stage", { opacity: 0, scale: 0.985 }, 0.15)
     .from("#historyBar", { y: 24, opacity: 0 }, 0.35);
   gsap.from(".engine-head > *", { scrollTrigger: { trigger: ".engine-head", start: "top 85%", once: true }, y: 24, opacity: 0, duration: 1, stagger: 0.08, ease: "power3.out" });
+  // section titles rise out of a mask, line by line
+  gsap.utils.toArray<HTMLElement>(".h2").forEach((h) => {
+    const lines = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = lines.map((l) => `<span class="mline"><span>${l}</span></span>`).join("");
+    gsap.from(h.querySelectorAll(".mline > span"), { yPercent: 115, duration: 1.2, stagger: 0.12, ease: "power4.out", scrollTrigger: { trigger: h, start: "top 88%", once: true } });
+  });
   // research
   gsap.from(".research .h2, .research-lede", { scrollTrigger: { trigger: ".research", start: "top 70%", once: true }, y: 28, opacity: 0, duration: 1.1, stagger: 0.1, ease: "power3.out" });
   gsap.from("#method li", { scrollTrigger: { trigger: "#method", start: "top 80%", once: true }, y: 26, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" });
-  gsap.from("#method", { scrollTrigger: { trigger: "#method", start: "top 85%", once: true }, borderTopColor: "rgba(232,228,220,0)", duration: 1.4 });
+  gsap.from("#method", { scrollTrigger: { trigger: "#method", start: "top 85%", once: true }, borderTopColor: "rgba(23,23,26,0)", duration: 1.4 });
   gsap.from("#limits > *", { scrollTrigger: { trigger: "#limits", start: "top 85%", once: true }, y: 20, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" });
   // explore: cards drift in sideways, one after another
   ScrollTrigger.batch(".card", { start: "top 92%", once: true, onEnter: (els) => gsap.from(els, { opacity: 0, x: 22, duration: 0.9, stagger: 0.08, ease: "power3.out" }) });

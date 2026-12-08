@@ -3,7 +3,11 @@ import { heroIdle, heroIntro, initScroll, reduced, scrollScenes } from "./motion
 import { initEngine } from "./ui/engine";
 import { initArchive } from "./ui/archive";
 import { initStructure } from "./ui/structure";
+import { initDust } from "./ui/dust";
+import { generate, svgFor } from "./core";
 
+document.getElementById("heroGlyph")!.innerHTML = svgFor(generate("The beginning contains the end.", "ORBIS").glyph, { id: "hero" });
+initDust(document.getElementById("dust") as HTMLCanvasElement, document.getElementById("heroArt")!, reduced);
 initScroll();
 heroIntro();
 heroIdle();

@@ -1,6 +1,6 @@
 /** The engine workspace: input, modes, options, the stage, analysis, export and history. */
 import gsap from "gsap";
-import { MODES, decodeAny, defaultSeed, encode, generate, layout, metrics, parse, render, seedHex, svgFor, toJSON, type Glyph, type Lang, type Mode } from "../core";
+import { nodeCount, MODES, decodeAny, defaultSeed, encode, generate, layout, metrics, parse, render, seedHex, svgFor, toJSON, type Glyph, type Lang, type Mode } from "../core";
 import { parseSeed } from "../core/random";
 import { copyText, glyphOf, loadHistory, pushHistory, saveFile, saveHistory, svgToPng, type Saved } from "./io";
 
@@ -10,9 +10,9 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 const MODE_ICON: Record<Mode, string> = {
   ORBIS: '<circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="52 4 8 3"/><path d="M20 6v-3M30 11l3-3M9 30l-3 3" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width=".7"/>',
-  NEXUS: '<circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M20 8L10 26L30 26Z M20 8L20 32" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="20" cy="8" r="2.2" fill="#C66B52"/><circle cx="10" cy="26" r="1.8" fill="currentColor"/><circle cx="30" cy="26" r="1.8" fill="currentColor"/>',
+  NEXUS: '<circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M20 8L10 26L30 26Z M20 8L20 32" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="20" cy="8" r="2.2" fill="#B25A42"/><circle cx="10" cy="26" r="1.8" fill="currentColor"/><circle cx="30" cy="26" r="1.8" fill="currentColor"/>',
   AETHER: '<path d="M30 12A12 12 0 1 0 31 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M28 9c3-3 5-3 7-2" fill="none" stroke="currentColor" stroke-width=".9"/>',
-  CHRONOS: '<circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="1.5 2.5"/><circle cx="20" cy="20" r="12" fill="none" stroke="#C66B52" stroke-width="1.2"/><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1.5 2.5"/><path d="M20 20V11M20 20l6 3" stroke="currentColor" stroke-width="1"/>',
+  CHRONOS: '<circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="1.5 2.5"/><circle cx="20" cy="20" r="12" fill="none" stroke="#B25A42" stroke-width="1.2"/><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1.5 2.5"/><path d="M20 20V11M20 20l6 3" stroke="currentColor" stroke-width="1"/>',
 };
 
 export interface EngineApi { load(g: Glyph, from?: string): void; current(): Glyph | null; onHistory(fn: (list: Saved[]) => void): void; history(): Saved[]; }
@@ -113,7 +113,10 @@ export function initEngine(): EngineApi {
     if (!seedLocked) seedIn.value = seedHex(g.seed);
     analysis(g);
     $("glyph").dataset.mode = g.mode;
+    $("stageMeta").innerHTML = `<b>${g.mode}</b> · seed ${seedHex(g.seed)} · ${m0(g)} nodes`;
   }
+
+  const m0 = (g: Glyph) => nodeCount(g.semantic);
 
   function analysis(g: Glyph) {
     const code = encode(g), m = metrics(g.semantic, coverage, code);

@@ -6,7 +6,7 @@ import { fnv1a, mix, rng, type Rng } from "./random";
 import type { GNode, Layout, Strand } from "./grammar";
 
 export interface RenderOptions {
-  /** paint the dark plate with the warm glow behind the ink */
+  /** paint a flat near black plate behind the ink (used by exports) */
   background?: boolean;
   /** subtle displacement filter on the ink edge (off for small thumbnails) */
   texture?: boolean;
@@ -20,7 +20,8 @@ export interface RenderOptions {
 
 type P = [number, number];
 const C = 500;
-const INK = "#060607", LIGHT = "#E8E4DC", COPPER = "#C66B52";
+/** The ink is near black, drawn on warm paper. SHEEN is the pale cut that engraves the ink. */
+const INK = "#15151a", LIGHT = "#2a2a2e", SHEEN = "#ECE8DF", COPPER = "#B25A42";
 const f = (n: number) => (Math.round(n * 10) / 10).toString();
 const at = (a: number, r: number): P => [C + Math.cos(a) * r, C + Math.sin(a) * r];
 
@@ -149,7 +150,7 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
         const la = a0 + r.range(0, Math.max(0.01, a1 - a0 - 0.9)), lb = la + r.range(0.35, 1.1);
         const lp: P[] = [];
         for (let t = 0; t <= 16; t++) { const a = la + ((lb - la) * t) / 16; lp.push(at(a, s.r + wob(a) * 7 * scale + width(a) / 2 + 1.5)); }
-        light.push(`<path d="${smooth(lp, false)}" stroke="${LIGHT}" stroke-opacity="${f(r.range(0.25, 0.55))}" stroke-width="${f(r.range(0.8, 1.8))}" fill="none" stroke-linecap="round"/>`);
+        light.push(`<path d="${smooth(lp, false)}" stroke="${SHEEN}" stroke-opacity="${f(r.range(0.35, 0.7))}" stroke-width="${f(r.range(0.8, 1.8))}" fill="none" stroke-linecap="round"/>`);
       }
     }
     // ink pools and splashes scattered along the strand
@@ -199,7 +200,7 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
         if (nr() < 0.75) ink.push(circle(t.tip, nr.range(3, 8) * big * scale));
         if (nr() < 0.6) ink.push(circle(t.pts[Math.floor(t.pts.length * nr.range(0.3, 0.8))], nr.range(2, 5) * big * scale));
         if (nr() < 0.5 * st.tendrils) { const b = tendril(t.mid, dir + spread + nr.sign() * nr.range(0.5, 1.1), len * 0.35, 3 * scale, nr, 0.5); ink.push(`<path d="${b.d}"/>`); ink.push(circle(b.tip, 2 * scale)); }
-        if (nr() < 0.5) light.push(`<path d="${smooth(t.pts.slice(0, Math.ceil(t.pts.length * 0.7)), false)}" stroke="${LIGHT}" stroke-opacity=".3" stroke-width=".9" fill="none" transform="translate(${f(nr.range(-1.5, 1.5))} ${f(nr.range(-1.5, 1.5))})"/>`);
+        if (nr() < 0.5) light.push(`<path d="${smooth(t.pts.slice(0, Math.ceil(t.pts.length * 0.7)), false)}" stroke="${SHEEN}" stroke-opacity=".4" stroke-width=".9" fill="none" transform="translate(${f(nr.range(-1.5, 1.5))} ${f(nr.range(-1.5, 1.5))})"/>`);
       }
     });
     if (n.role === "relation") {
@@ -210,7 +211,7 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
     }
     if (opt.labels) {
       const q = at(n.angle, s.r + (n.role === "patient" ? -70 : 92) * scale);
-      labels.push(`<text x="${f(q[0])}" y="${f(q[1])}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="13" letter-spacing="2" fill="${LIGHT}" stroke="#0b0b0c" stroke-width="3.5" stroke-opacity=".7" paint-order="stroke">${esc(n.lemma.toUpperCase())}</text>`);
+      labels.push(`<text x="${f(q[0])}" y="${f(q[1])}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="13" letter-spacing="2" fill="${LIGHT}" stroke="#ECE8DF" stroke-width="3.5" stroke-opacity=".7" paint-order="stroke">${esc(n.lemma.toUpperCase())}</text>`);
     }
   });
 
@@ -223,8 +224,8 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
       geo.push(`<path d="M${f(pa[0])} ${f(pa[1])}L${f(pb[0])} ${f(pb[1])}" stroke="${LIGHT}" stroke-opacity=".45" stroke-width="1"/>`);
     } else {
       const d = `M${f(pa[0])} ${f(pa[1])}Q${f(ctrl[0])} ${f(ctrl[1])} ${f(pb[0])} ${f(pb[1])}`;
-      ink.push(`<path d="${d}" stroke="${INK}" stroke-width="${f(cr.range(1.2, 2.6))}" fill="none" stroke-opacity=".75"/>`);
-      light.push(`<path d="${d}" stroke="${LIGHT}" stroke-width=".6" fill="none" stroke-opacity=".22" transform="translate(1 -1)"/>`);
+      ink.push(`<path d="${d}" stroke="${INK}" stroke-width="${f(cr.range(0.8, 1.8))}" fill="none" stroke-opacity=".6"/>`);
+      light.push(`<path d="${d}" stroke="${SHEEN}" stroke-width=".6" fill="none" stroke-opacity=".4" transform="translate(1 -1)"/>`);
     }
   });
 
@@ -268,10 +269,9 @@ export function render(L: Layout, opt: RenderOptions = {}): string {
   }
 
   const defs = `<defs>
-<radialGradient id="${id}-glow" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#5a554e" stop-opacity=".75"/><stop offset=".38" stop-color="#9d958a" stop-opacity=".85"/><stop offset=".55" stop-color="#ddd5c8" stop-opacity=".95"/><stop offset=".68" stop-color="#6d665d" stop-opacity=".55"/><stop offset=".85" stop-color="#1c1b1a" stop-opacity=".3"/><stop offset="1" stop-color="#0a0a0b" stop-opacity="0"/></radialGradient>
 ${opt.texture === false ? "" : `<filter id="${id}-ink" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${L.seed % 997}"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>`}
 </defs>`;
-  const bg = opt.background ? `<rect width="1000" height="1000" fill="#09090a"/><rect width="1000" height="1000" fill="url(#${id}-glow)"/>` : "";
+  const bg = opt.background ? `<rect width="1000" height="1000" fill="#ECE8DF"/>` : "";
   const meta = opt.meta ? `<metadata><orbis xmlns="https://orbis.local/schema">${esc(opt.meta)}</orbis></metadata>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" data-mode="${L.mode}" data-seed="${L.seed >>> 0}">${meta}${defs}${bg}`
     + `<g class="o-ink" fill="${INK}"${opt.texture === false ? "" : ` filter="url(#${id}-ink)"`}>${ink.join("")}</g>`
